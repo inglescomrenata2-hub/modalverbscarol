@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modal Verbs — Work Relationships</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0d0b;--ink2:#3d3830;--ink3:#8c8278;
+  --bg:#f7f4ef;--s2:#ede9e2;--s3:#ddd8cf;
+  --acc:#c8501a;--al:#f5ece6;
+  --blue:#1a4fa0;--bl:#e8eef8;
+  --teal:#0f6644;--tl:#e2f2eb;
+  --pur:#5a1a9c;--pl:#f0ebfc;
+  --gold:#8c6a0a;--gol:#faf0d8;
+  --ok:#0f6644;--okl:#e2f2eb;
+  --err:#a32020;--errl:#fceaea;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;padding:0;margin:0;min-height:100vh}
+
+/* ── HERO ── */
+.hero{background:var(--ink);color:white;padding:3.5rem 2rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-60px;width:320px;height:320px;border-radius:50%;background:rgba(200,80,26,.15);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-40px;width:240px;height:240px;border-radius:50%;background:rgba(90,26,156,.1);pointer-events:none}
+.hero-inner{max-width:820px;margin:0 auto;position:relative;z-index:1}
+.hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:.75rem}
+.hero-title{font-family:var(--serif);font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;margin-bottom:1rem}
+.hero-title em{font-style:italic;color:#e8c4a8}
+.hero-sub{font-size:15px;color:#b0a89c;max-width:500px;line-height:1.65}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.25rem}
+.htag{font-size:11px;font-weight:600;padding:4px 13px;border-radius:100px;letter-spacing:.04em}
+.ht-acc{background:rgba(200,80,26,.2);color:#e8b09a}
+.ht-b{background:rgba(26,79,160,.2);color:#9ab8e8}
+.ht-t{background:rgba(15,102,68,.2);color:#7ed4ab}
+.ht-p{background:rgba(90,26,156,.2);color:#c49ae8}
+.ht-g{background:rgba(140,106,10,.2);color:#e8c96a}
+
+/* ── PROGRESS ── */
+.prog-bar-wrap{background:rgba(255,255,255,.08);height:3px}
+.prog-bar-fill{height:100%;background:var(--acc);width:0%;transition:width .5s ease}
+.prog-count{font-size:11px;color:var(--ink3);padding:.5rem 2rem;max-width:820px;margin:0 auto}
+
+/* ── MAIN ── */
+.main{max-width:820px;margin:0 auto;padding:2rem 1.5rem 5rem}
+
+/* ── SECTION ── */
+.sec{margin-bottom:3.5rem}
+.slabel{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:1.25rem;display:flex;align-items:center;gap:12px}
+.slabel::after{content:'';flex:1;height:.5px;background:var(--s3)}
+
+/* ── REF CARD ── */
+.ref-card{background:white;border:1px solid var(--s3);border-radius:14px;overflow:hidden;margin-bottom:2rem}
+.ref-hd{padding:1rem 1.5rem;background:var(--ink);color:white;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.ref-body{padding:1.1rem 1.5rem;display:flex;flex-direction:column;gap:6px}
+.ref-row{background:var(--bg);border-radius:8px;padding:10px 14px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ref-tag{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;flex-shrink:0;margin-top:2px;white-space:nowrap;letter-spacing:.04em}
+.rt-acc{background:var(--al);color:var(--acc)}
+.rt-b{background:var(--bl);color:var(--blue)}
+.rt-t{background:var(--tl);color:var(--teal)}
+.rt-p{background:var(--pl);color:var(--pur)}
+.rt-g{background:var(--gol);color:var(--gold)}
+.ref-text{font-size:13px;color:var(--ink);line-height:1.65}
+.ref-text em{font-style:italic;color:var(--ink3)}
+.ref-text strong{font-weight:600;color:var(--acc)}
+
+/* ── QCARD ── */
+.qcard{background:white;border:1px solid var(--s3);border-radius:14px;margin-bottom:1rem;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.qcard.ok{border-color:var(--ok);box-shadow:0 0 0 3px rgba(15,102,68,.08)}
+.qcard.err{border-color:var(--err);box-shadow:0 0 0 3px rgba(163,32,32,.08)}
+.qnum{background:var(--s2);padding:7px 16px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--s3)}
+.qbody{padding:1.25rem 1.5rem}
+.qctx{font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:.65rem;padding:6px 11px;background:var(--bg);border-radius:6px;border-left:2px solid var(--s3)}
+.qsen{font-size:15px;color:var(--ink);line-height:1.9;margin-bottom:1rem}
+.blank{display:inline-block;min-width:100px;border-bottom:2.5px dashed var(--s3);text-align:center;padding:0 5px;color:var(--ink3);font-style:italic;vertical-align:middle;transition:all .2s;font-size:14px}
+.blank.ok{border-bottom:2.5px solid var(--ok);color:var(--ok);font-weight:600;font-style:normal;border-bottom-style:solid}
+.blank.err{border-bottom:2.5px solid var(--err);color:var(--err);font-weight:600;font-style:normal;border-bottom-style:solid}
+
+/* ── CHOICES ── */
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:.75rem}
+.choices-col{flex-direction:column}
+.choice{font-family:var(--sans);font-size:13px;font-weight:500;padding:7px 18px;border-radius:100px;border:1.5px solid var(--s3);background:var(--bg);color:var(--ink2);cursor:pointer;transition:all .15s;text-align:left;user-select:none}
+.choice:hover:not([disabled]){background:var(--bl);border-color:var(--blue);color:var(--blue)}
+.choice.sel-ok{background:var(--okl);border-color:var(--ok);color:var(--ok);font-weight:600}
+.choice.sel-err{background:var(--errl);border-color:var(--err);color:var(--err)}
+.choice.reveal-ok{background:var(--okl);border-color:var(--ok);color:var(--ok);font-weight:600}
+.choice[disabled]{cursor:default;opacity:.85}
+.choice-long{border-radius:10px;padding:12px 16px;line-height:1.6;font-size:13.5px;font-weight:400;white-space:normal}
+
+/* ── FEEDBACK ── */
+.fb{display:none;font-size:13px;line-height:1.6;padding:11px 15px;border-radius:0 10px 10px 0;margin-top:.3rem}
+.fb.show{display:block}
+.fb-ok{background:var(--okl);border-left:3px solid var(--ok);color:#083d22}
+.fb-err{background:var(--errl);border-left:3px solid var(--err);color:#5e0f0f}
+.fb strong{font-weight:600}
+
+/* ── SPEAKING CARD ── */
+.speak-card{background:white;border:1px solid var(--s3);border-radius:14px;margin-bottom:1.25rem;overflow:hidden}
+.speak-hd{padding:1.1rem 1.5rem;border-bottom:1px solid var(--s2);display:flex;gap:12px;align-items:flex-start}
+.badge{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:3px 11px;border-radius:100px;flex-shrink:0;margin-top:3px}
+.b-acc{background:var(--al);color:var(--acc)}
+.b-b{background:var(--bl);color:var(--blue)}
+.b-t{background:var(--tl);color:var(--teal)}
+.b-p{background:var(--pl);color:var(--pur)}
+.b-g{background:var(--gol);color:var(--gold)}
+.stitle{font-family:var(--serif);font-size:1.1rem;line-height:1.3;color:var(--ink);margin:0 0 3px}
+.smeta{font-size:12px;color:var(--ink3)}
+.sbody{padding:1.25rem 1.5rem}
+.instr{font-size:13px;color:var(--ink2);font-style:italic;margin-bottom:1rem;padding-left:12px;border-left:2px solid var(--s3)}
+.plist{list-style:none;display:flex;flex-direction:column;gap:4px}
+.plist li{font-size:14px;color:var(--ink);padding:10px 13px;background:var(--bg);border-radius:8px;line-height:1.65;display:flex;gap:11px;align-items:flex-start}
+.plist li::before{content:'→';color:var(--ink3);flex-shrink:0;font-size:13px;margin-top:2px}
+.plist li strong{font-weight:600;color:var(--acc)}
+
+/* ── TIP ── */
+.tip{margin-top:1rem;padding:11px 15px;font-size:13px;line-height:1.65;border-radius:0 10px 10px 0}
+.tip strong{font-weight:600;display:block;margin-bottom:3px}
+.tip-t{background:var(--tl);border-left:3px solid var(--teal);color:#083d22}
+.tip-b{background:var(--bl);border-left:3px solid var(--blue);color:#0a2860}
+.tip-p{background:var(--pl);border-left:3px solid var(--pur);color:#2e0f5c}
+.tip-acc{background:var(--al);border-left:3px solid var(--acc);color:#5c1e06}
+.tip-g{background:var(--gol);border-left:3px solid var(--gold);color:#3d2a00}
+
+/* ── FLIP CARDS ── */
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:1rem}
+.flip-card{background:var(--bg);border:1px solid var(--s3);border-radius:10px;padding:14px;cursor:pointer;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;user-select:none;transition:all .15s}
+.flip-card:hover{background:white;border-color:var(--s3)}
+.flip-card.revealed{background:var(--bl);border-color:#b5cef4}
+.flip-q{font-size:13px;color:var(--ink2);line-height:1.55}
+.flip-a{font-size:13px;font-weight:600;color:var(--blue);line-height:1.55;display:none}
+.flip-ex{font-size:12px;font-style:italic;color:var(--ink3);line-height:1.5;display:none}
+.flip-hint{font-size:11px;color:var(--ink3)}
+.flip-card.revealed .flip-q{font-size:11px;color:var(--ink3)}
+.flip-card.revealed .flip-hint{display:none}
+.flip-card.revealed .flip-a{display:block}
+.flip-card.revealed .flip-ex{display:block}
+
+/* ── TIMER ── */
+.timer-wrap{background:var(--bg);border-radius:10px;padding:1.5rem;text-align:center}
+.tprompt{font-size:14px;color:var(--ink);line-height:1.7;margin-bottom:1.4rem;padding:14px 18px;background:white;border:1px solid var(--s3);border-radius:10px;font-style:italic;text-align:left;min-height:60px}
+.dial-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:1rem}
+.tsvg{width:100px;height:100px}
+.ring-bg{fill:none;stroke:var(--s3);stroke-width:9}
+.ring-fill{fill:none;stroke-width:9;stroke-linecap:round;transform-origin:50px 50px;transform:rotate(-90deg);transition:stroke-dashoffset 1s linear,stroke .3s}
+.tnum{font-family:var(--serif);font-size:2.5rem;line-height:1;color:var(--ink);margin-top:.3rem;transition:color .3s}
+.tnum.urgent{color:var(--acc)}
+.tsub{font-size:11px;color:var(--ink3);margin-bottom:1rem}
+.tbtns{display:flex;gap:8px;justify-content:center;margin-bottom:.75rem}
+.tbtn{font-family:var(--sans);font-size:13px;font-weight:500;padding:9px 22px;border-radius:8px;cursor:pointer;border:1px solid var(--s3);background:var(--s2);color:var(--ink2);transition:all .15s}
+.tbtn:hover:not([disabled]){background:white;color:var(--ink)}
+.tbtn.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.tbtn.primary:hover:not([disabled]){background:#2a2520}
+.tbtn[disabled]{opacity:.4;cursor:default}
+.pnav-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.pnav{font-family:var(--sans);font-size:12px;padding:4px 12px;border-radius:100px;border:1px solid var(--s3);background:transparent;color:var(--ink2);cursor:pointer;transition:all .15s}
+.pnav:hover{color:var(--ink)}
+.pnav.active{background:var(--ink);color:white;border-color:var(--ink);font-weight:600}
+.tdone{font-size:13px;font-weight:600;color:var(--teal);margin-top:.5rem;display:none}
+.tdone.show{display:block}
+
+/* ── DIALOGUE ── */
+.dialogue{background:var(--bg);border-radius:8px;padding:12px 15px;margin-bottom:.75rem;display:flex;flex-direction:column;gap:8px}
+.dl-line{display:flex;gap:10px;align-items:flex-start}
+.dl-sp{font-size:10px;font-weight:700;padding:2px 9px;border-radius:100px;flex-shrink:0;margin-top:3px;white-space:nowrap;letter-spacing:.04em;text-transform:uppercase}
+.sp-a{background:var(--bl);color:var(--blue)}
+.sp-b{background:var(--tl);color:var(--teal)}
+.dl-t{font-size:14px;color:var(--ink);line-height:1.6}
+.dl-t em{color:var(--acc);font-style:italic}
+.dl-t strong{font-weight:600}
+
+/* ── SCORE ── */
+.score-card{background:white;border:1px solid var(--s3);border-radius:14px;padding:2.5rem;text-align:center;margin-top:2rem;display:none}
+.score-card.show{display:block}
+.sc-title{font-family:var(--serif);font-size:1.6rem;margin-bottom:.4rem}
+.sc-big{font-family:var(--serif);font-size:4rem;line-height:1;color:var(--acc);margin-bottom:.4rem}
+.sc-msg{font-size:14px;color:var(--ink2);margin-bottom:1rem}
+.sbar-wrap{background:var(--s2);border-radius:100px;height:8px;margin:.75rem auto;max-width:300px;overflow:hidden}
+.sbar-fill{height:100%;background:var(--acc);border-radius:100px;width:0%;transition:width .9s ease}
+.reset-btn{font-family:var(--sans);font-size:13px;background:transparent;border:1px solid var(--s3);border-radius:8px;padding:9px 24px;cursor:pointer;color:var(--ink2);margin-top:.5rem;transition:all .15s}
+.reset-btn:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ── PHRASE GRID ── */
+.phrase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px;margin-top:.75rem}
+.phrase{background:white;border:1px solid var(--s3);border-radius:8px;padding:9px 13px}
+.phrase-modal{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.phrase-text{font-size:13px;font-style:italic;color:var(--ink2);line-height:1.5}
+.pm-acc{color:var(--acc)}
+.pm-b{color:var(--blue)}
+.pm-t{color:var(--teal)}
+.pm-p{color:var(--pur)}
+.pm-g{color:var(--gold)}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--s3);padding:1.5rem 2rem;font-size:12px;color:var(--ink3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:820px;margin:0 auto}
+
+@media(max-width:560px){
+  .flip-grid{grid-template-columns:1fr 1fr}
+  .speak-hd{flex-direction:column;gap:8px}
+  .choices{flex-direction:column}
+  .choice{border-radius:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">B2 / C1 · Grammar in context · Speaking</p>
+    <h1 class="hero-title">Modal Verbs<br><em>at work</em></h1>
+    <p class="hero-sub">Practice might, may, must, could, should — and other key modals — through real workplace situations about identity, relationships, and professional behaviour.</p>
+    <div class="tag-row">
+      <span class="htag ht-acc">might / may</span>
+      <span class="htag ht-b">must / can't</span>
+      <span class="htag ht-t">should / ought to</span>
+      <span class="htag ht-p">could</span>
+      <span class="htag ht-g">would</span>
+    </div>
+  </div>
+</div>
+<div class="prog-bar-wrap"><div class="prog-bar-fill" id="prog-fill"></div></div>
+<p class="prog-count" id="prog-label">0 of 20 answered</p>
+
+<div class="main">
+
+<!-- REFERENCE -->
+<section class="sec">
+  <p class="slabel">Quick reference — what each modal does</p>
+  <div class="ref-card">
+    <div class="ref-hd">Modal verbs — meaning & use</div>
+    <div class="ref-body">
+      <div class="ref-row"><span class="ref-tag rt-acc">might / may</span><span class="ref-text">Possibility — something is possible but not certain. <em>"She might be covering her accent." · "This may cause internal conflict."</em> <strong>Might = slightly less certain than may.</strong></span></div>
+      <div class="ref-row"><span class="ref-tag rt-b">must</span><span class="ref-text">Strong deduction (positive) — you're almost certain something is true. <em>"He must feel exhausted — he's been conforming to norms he doesn't believe in."</em></span></div>
+      <div class="ref-row"><span class="ref-tag rt-b">can't</span><span class="ref-text">Strong deduction (negative) — you're almost certain something is NOT true. <em>"She can't enjoy pretending to be someone else all day."</em></span></div>
+      <div class="ref-row"><span class="ref-tag rt-t">should / ought to</span><span class="ref-text">Advice or expectation. <em>"Companies should create inclusive environments." · "Leaders ought to challenge traditional norms."</em></span></div>
+      <div class="ref-row"><span class="ref-tag rt-p">could</span><span class="ref-text">Possibility OR polite suggestion. <em>"This could affect team dynamics." · "You could try bringing your whole self to work."</em></span></div>
+      <div class="ref-row"><span class="ref-tag rt-g">would</span><span class="ref-text">Hypothetical / conditional. <em>"I would feel drained if I had to disguise my identity every day."</em></span></div>
+      <div class="ref-row"><span class="ref-tag rt-acc">might have / may have</span><span class="ref-text">Past possibility — something possibly happened. <em>"She might have been covering her true identity for years."</em></span></div>
+      <div class="ref-row"><span class="ref-tag rt-b">must have</span><span class="ref-text">Past deduction — you're almost certain something happened. <em>"He must have felt relieved when he finally spoke up."</em></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 1: WARM UP FLIP -->
+<section class="sec">
+  <p class="slabel">Warm-up — tap to reveal</p>
+  <div class="speak-card">
+    <div class="speak-hd"><span class="badge b-t">Warm-up</span><div><p class="stitle">Which modal fits?</p><p class="smeta">Think first · tap to check · 2 min</p></div></div>
+    <div class="sbody">
+      <p class="instr">Read each situation. Think about which modal verb fits best — then tap the card to reveal and check your reasoning.</p>
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('revealed')">
+          <p class="flip-q">You see a colleague always hiding their regional accent in meetings. You think it's possible they feel pressure to fit in.</p>
+          <p class="flip-a">might / may feel</p>
+          <p class="flip-ex">"She might feel pressure to conform."</p>
+          <p class="flip-hint">Tap to reveal</p>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('revealed')">
+          <p class="flip-q">You're giving advice to a manager who wants a more connected team. What should they do?</p>
+          <p class="flip-a">should / ought to</p>
+          <p class="flip-ex">"They should create space for people to be themselves."</p>
+          <p class="flip-hint">Tap to reveal</p>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('revealed')">
+          <p class="flip-q">A colleague has been hiding a big part of their identity for years. You're almost certain this is exhausting for them.</p>
+          <p class="flip-a">must feel / must be</p>
+          <p class="flip-ex">"That must be really draining over time."</p>
+          <p class="flip-hint">Tap to reveal</p>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('revealed')">
+          <p class="flip-q">You're speculating — there are several possible reasons why someone downplays their achievements.</p>
+          <p class="flip-a">might / could / may</p>
+          <p class="flip-ex">"They might be afraid of standing out." · "It could be imposter syndrome."</p>
+          <p class="flip-hint">Tap to reveal</p>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('revealed')">
+          <p class="flip-q">You're sure someone doesn't feel comfortable being themselves at work — there's no way they enjoy this.</p>
+          <p class="flip-a">can't enjoy / can't feel</p>
+          <p class="flip-ex">"She can't enjoy having to hide who she really is every day."</p>
+          <p class="flip-hint">Tap to reveal</p>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('revealed')">
+          <p class="flip-q">You're imagining a hypothetical: if you had to conform to norms you disagree with, how would you feel?</p>
+          <p class="flip-a">would feel</p>
+          <p class="flip-ex">"I would find it exhausting to disguise my real identity."</p>
+          <p class="flip-hint">Tap to reveal</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 2: CHOOSE THE MODAL -->
+<section class="sec">
+  <p class="slabel">Part 1 — choose the right modal</p>
+
+  <div class="qcard" id="q1">
+    <div class="qnum">Question 1</div>
+    <div class="qbody">
+      <p class="qctx">Speculating about a colleague's behaviour</p>
+      <p class="qsen">She's been hiding her regional accent for years. She <span class="blank" id="b1">_______</span> feel a lot of pressure to fit in.</p>
+      <div class="choices" id="c1">
+        <button class="choice" data-q="q1" data-blank="b1" data-val="must" data-ans="must" data-msg="&lt;strong&gt;Must&lt;/strong&gt; is correct here — you're making a strong logical deduction based on the evidence (hiding accent for years). You're not guessing; you're almost certain.">must</button>
+        <button class="choice" data-q="q1" data-blank="b1" data-val="might" data-ans="must" data-msg="&lt;strong&gt;Might&lt;/strong&gt; expresses weaker possibility — something you're not sure about. But here the evidence is strong (hiding her accent for years), so &lt;strong&gt;must&lt;/strong&gt; is more appropriate.">might</button>
+        <button class="choice" data-q="q1" data-blank="b1" data-val="should" data-ans="must" data-msg="&lt;em&gt;Should&lt;/em&gt; expresses advice or expectation, not deduction. Use &lt;strong&gt;must&lt;/strong&gt; when you're almost certain something is true based on evidence.">should</button>
+      </div>
+      <div class="fb" id="fb1"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q2">
+    <div class="qnum">Question 2</div>
+    <div class="qbody">
+      <p class="qctx">Giving advice about workplace inclusivity</p>
+      <p class="qsen">Companies <span class="blank" id="b2">_______</span> create safe environments where employees feel comfortable being themselves — it's essential for wellbeing.</p>
+      <div class="choices" id="c2">
+        <button class="choice" data-q="q2" data-blank="b2" data-val="should" data-ans="should" data-msg="&lt;strong&gt;Should&lt;/strong&gt; is the right modal for advice and moral expectations. The speaker believes this is the right thing to do.">should</button>
+        <button class="choice" data-q="q2" data-blank="b2" data-val="might" data-ans="should" data-msg="&lt;em&gt;Might&lt;/em&gt; would mean 'it's possible they create safe environments' — expressing uncertainty, not advice. Use &lt;strong&gt;should&lt;/strong&gt; when recommending what the right course of action is.">might</button>
+        <button class="choice" data-q="q2" data-blank="b2" data-val="must" data-ans="should" data-msg="&lt;em&gt;Must&lt;/em&gt; can work here but sounds like a strict obligation — a command. &lt;strong&gt;Should&lt;/strong&gt; is more appropriate for expressing a recommendation or moral expectation.">must</button>
+      </div>
+      <div class="fb" id="fb2"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q3">
+    <div class="qnum">Question 3</div>
+    <div class="qbody">
+      <p class="qctx">Expressing certainty that something is NOT true</p>
+      <p class="qsen">He pretends to agree with everything the manager says. He <span class="blank" id="b3">_______</span> genuinely believe all of it — no one agrees with everything.</p>
+      <div class="choices" id="c3">
+        <button class="choice" data-q="q3" data-blank="b3" data-val="can't" data-ans="can't" data-msg="&lt;strong&gt;Can't&lt;/strong&gt; is used for strong negative deduction — you're almost certain something is NOT true. This is the negative equivalent of &lt;em&gt;must&lt;/em&gt;.">can't</button>
+        <button class="choice" data-q="q3" data-blank="b3" data-val="might not" data-ans="can't" data-msg="&lt;em&gt;Might not&lt;/em&gt; suggests weak possibility ('maybe he doesn't believe it'). But the sentence says 'no one agrees with everything' — this is a strong deduction, so &lt;strong&gt;can't&lt;/strong&gt; is better.">might not</button>
+        <button class="choice" data-q="q3" data-blank="b3" data-val="shouldn't" data-ans="can't" data-msg="&lt;em&gt;Shouldn't&lt;/em&gt; would mean it's wrong for him to believe it — that's advice, not deduction. Use &lt;strong&gt;can't&lt;/strong&gt; to express strong negative deduction.">shouldn't</button>
+      </div>
+      <div class="fb" id="fb3"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q4">
+    <div class="qnum">Question 4</div>
+    <div class="qbody">
+      <p class="qctx">Speculating about several possible reasons</p>
+      <p class="qsen">Why does she always downplay her achievements? She <span class="blank" id="b4">_______</span> be afraid of jealousy, or she <span class="blank" id="b4b">_______</span> simply have imposter syndrome.</p>
+      <div class="choices" id="c4">
+        <button class="choice" data-q="q4" data-blank="b4" data-val="might" data-ans="might" data-msg="&lt;strong&gt;Might&lt;/strong&gt; is perfect here — you're speculating about several possible reasons without strong evidence. Both &lt;em&gt;might&lt;/em&gt; and &lt;em&gt;could&lt;/em&gt; work, but &lt;em&gt;might&lt;/em&gt; signals you're not sure which reason is correct.">might</button>
+        <button class="choice" data-q="q4" data-blank="b4" data-val="must" data-ans="might" data-msg="&lt;em&gt;Must&lt;/em&gt; would mean you're almost certain — but you're listing multiple possibilities, which signals uncertainty. Use &lt;strong&gt;might&lt;/strong&gt; or &lt;em&gt;could&lt;/em&gt; when speculating.">must</button>
+        <button class="choice" data-q="q4" data-blank="b4" data-val="should" data-ans="might" data-msg="&lt;em&gt;Should&lt;/em&gt; is for advice, not speculation. Use &lt;strong&gt;might&lt;/strong&gt; or &lt;em&gt;could&lt;/em&gt; when guessing possible reasons.">should</button>
+      </div>
+      <div class="fb" id="fb4"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q5">
+    <div class="qnum">Question 5</div>
+    <div class="qbody">
+      <p class="qctx">Hypothetical — imagining a different situation</p>
+      <p class="qsen">If the company fostered more inclusivity, employees <span class="blank" id="b5">_______</span> feel more comfortable expressing their true identity at work.</p>
+      <div class="choices" id="c5">
+        <button class="choice" data-q="q5" data-blank="b5" data-val="would" data-ans="would" data-msg="&lt;strong&gt;Would&lt;/strong&gt; is used in the result clause of a conditional sentence — 'if this happened, then this would follow'. It's the right choice for hypothetical situations.">would</button>
+        <button class="choice" data-q="q5" data-blank="b5" data-val="should" data-ans="would" data-msg="&lt;em&gt;Should&lt;/em&gt; would mean 'employees are expected to feel comfortable' — advice, not a hypothetical outcome. Use &lt;strong&gt;would&lt;/strong&gt; for conditional/hypothetical results.">should</button>
+        <button class="choice" data-q="q5" data-blank="b5" data-val="must" data-ans="would" data-msg="&lt;em&gt;Must&lt;/em&gt; in a conditional expresses strong probability or obligation, which doesn't fit here. &lt;strong&gt;Would&lt;/strong&gt; is the standard choice for hypothetical outcomes.">must</button>
+      </div>
+      <div class="fb" id="fb5"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 3: PAST MODALS -->
+<section class="sec">
+  <p class="slabel">Part 2 — past modals (might have / must have)</p>
+
+  <div class="qcard" id="q6">
+    <div class="qnum">Question 6</div>
+    <div class="qbody">
+      <p class="qctx">Deducing about the past</p>
+      <p class="qsen">He finally spoke openly about his background in a team meeting. He <span class="blank" id="b6">_______</span> felt so relieved — he'd been covering for years.</p>
+      <div class="choices" id="c6">
+        <button class="choice" data-q="q6" data-blank="b6" data-val="must have" data-ans="must have" data-msg="&lt;strong&gt;Must have + past participle&lt;/strong&gt; = strong deduction about the past. You weren't there, but based on what you know, you're almost certain he felt relieved.">must have</button>
+        <button class="choice" data-q="q6" data-blank="b6" data-val="might have" data-ans="must have" data-msg="&lt;em&gt;Might have&lt;/em&gt; would suggest weaker possibility — you're not sure. But the evidence here (covering for years) justifies a strong deduction, so &lt;strong&gt;must have&lt;/strong&gt; is more appropriate.">might have</button>
+        <button class="choice" data-q="q6" data-blank="b6" data-val="should have" data-ans="must have" data-msg="&lt;em&gt;Should have&lt;/em&gt; means 'it was the right thing to do but maybe didn't happen' — it's about obligation in hindsight. Use &lt;strong&gt;must have&lt;/strong&gt; for past deduction.">should have</button>
+      </div>
+      <div class="fb" id="fb6"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q7">
+    <div class="qnum">Question 7</div>
+    <div class="qbody">
+      <p class="qctx">Speculating about a possible past event</p>
+      <p class="qsen">I'm not sure why she left the company. She <span class="blank" id="b7">_______</span> felt uncomfortable with the culture, or there <span class="blank" id="b7b">_______</span> been a better opportunity elsewhere.</p>
+      <div class="choices" id="c7">
+        <button class="choice" data-q="q7" data-blank="b7" data-val="might have" data-ans="might have" data-msg="&lt;strong&gt;Might have + past participle&lt;/strong&gt; = past possibility — you're speculating, not certain. This is the right structure when you're not sure what happened.">might have</button>
+        <button class="choice" data-q="q7" data-blank="b7" data-val="must have" data-ans="might have" data-msg="&lt;em&gt;Must have&lt;/em&gt; would mean you're almost certain — but 'I'm not sure' at the start tells you this is uncertain speculation. Use &lt;strong&gt;might have&lt;/strong&gt;.">must have</button>
+        <button class="choice" data-q="q7" data-blank="b7" data-val="should have" data-ans="might have" data-msg="&lt;em&gt;Should have&lt;/em&gt; implies she was wrong not to do something — it's a criticism, not speculation. Use &lt;strong&gt;might have&lt;/strong&gt; for uncertain past possibilities.">should have</button>
+      </div>
+      <div class="fb" id="fb7"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q8">
+    <div class="qnum">Question 8</div>
+    <div class="qbody">
+      <p class="qctx">Criticising a past decision</p>
+      <p class="qsen">The company <span class="blank" id="b8">_______</span> introduced diversity initiatives earlier — the high turnover rate was a clear warning sign.</p>
+      <div class="choices" id="c8">
+        <button class="choice" data-q="q8" data-blank="b8" data-val="should have" data-ans="should have" data-msg="&lt;strong&gt;Should have + past participle&lt;/strong&gt; = criticism of a past failure — 'this was the right thing to do but they didn't do it'. Perfect for expressing regret or disappointment about past decisions.">should have</button>
+        <button class="choice" data-q="q8" data-blank="b8" data-val="must have" data-ans="should have" data-msg="&lt;em&gt;Must have&lt;/em&gt; would mean you're almost certain they already introduced them — but the sentence criticises them for NOT doing it. Use &lt;strong&gt;should have&lt;/strong&gt;.">must have</button>
+        <button class="choice" data-q="q8" data-blank="b8" data-val="might have" data-ans="should have" data-msg="&lt;em&gt;Might have&lt;/em&gt; would express possibility ('maybe they introduced them') — but this is a criticism, not speculation. Use &lt;strong&gt;should have&lt;/strong&gt;.">might have</button>
+      </div>
+      <div class="fb" id="fb8"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 4: CHOOSE THE BEST RESPONSE -->
+<section class="sec">
+  <p class="slabel">Part 3 — which response uses modals most naturally?</p>
+
+  <div class="qcard" id="q9">
+    <div class="qnum">Question 9 — Discussing why someone "covers" their identity</div>
+    <div class="qbody">
+      <p class="qctx">"Why do you think someone would hide their regional accent at work?"</p>
+      <div class="choices choices-col" id="c9">
+        <button class="choice choice-long" data-q="q9" data-blank="" data-val="A" data-ans="B" data-msg="&lt;strong&gt;B is stronger.&lt;/strong&gt; It uses &lt;em&gt;might&lt;/em&gt; for speculation, &lt;em&gt;could&lt;/em&gt; for another possibility, and &lt;em&gt;must be&lt;/em&gt; for a strong deduction — three different modals used naturally to build a nuanced argument.">A: "They do it because they feel pressure and they are afraid of being judged."</button>
+        <button class="choice choice-long" data-q="q9" data-blank="" data-val="B" data-ans="B" data-msg="&lt;strong&gt;Exactly.&lt;/strong&gt; This uses &lt;em&gt;might feel&lt;/em&gt; (speculation), &lt;em&gt;could lead&lt;/em&gt; (possibility), and &lt;em&gt;must be&lt;/em&gt; (strong deduction) — building a rich, nuanced argument rather than stating everything as fact.">B: "They might feel that their accent could lead to negative judgements — and it must be exhausting to maintain that performance every single day."</button>
+      </div>
+      <div class="fb" id="fb9"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q10">
+    <div class="qnum">Question 10 — Giving advice to a manager about team dynamics</div>
+    <div class="qbody">
+      <p class="qctx">"How should a manager bridge the gap between colleagues of different generations?"</p>
+      <div class="choices choices-col" id="c10">
+        <button class="choice choice-long" data-q="q10" data-blank="" data-val="A" data-ans="A" data-msg="&lt;strong&gt;Correct — A is stronger.&lt;/strong&gt; It uses &lt;em&gt;should&lt;/em&gt; for clear advice, &lt;em&gt;could&lt;/em&gt; for a practical suggestion, and &lt;em&gt;might&lt;/em&gt; to acknowledge possible outcomes without overstating certainty — all very natural at C1 level.">A: "A manager should actively create opportunities for different generations to collaborate. They could organise cross-generational projects — this might help people discover unexpected common ground."</button>
+        <button class="choice choice-long" data-q="q10" data-blank="" data-val="B" data-ans="A" data-msg="&lt;strong&gt;A is stronger.&lt;/strong&gt; B states everything as fact without any modals — it sounds blunt and overconfident. Using &lt;em&gt;should, could, might&lt;/em&gt; shows nuance and makes the advice sound more professional and considerate.">B: "The manager creates shared projects and organises team events. This works and everyone will appreciate it."</button>
+      </div>
+      <div class="fb" id="fb10"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q11">
+    <div class="qnum">Question 11 — Speculating about why someone left a job</div>
+    <div class="qbody">
+      <p class="qctx">"Our colleague just resigned suddenly. What do you think happened?"</p>
+      <div class="choices choices-col" id="c11">
+        <button class="choice choice-long" data-q="q11" data-blank="" data-val="A" data-ans="A" data-msg="&lt;strong&gt;Correct.&lt;/strong&gt; A uses &lt;em&gt;must have felt&lt;/em&gt; (past deduction based on evidence), &lt;em&gt;might have been&lt;/em&gt; (past speculation), and &lt;em&gt;can't have been&lt;/em&gt; (strong negative past deduction) — all appropriate and natural.">A: "She must have felt undervalued for a long time — she'd been passed over twice for promotion. It might have been the last straw. A sudden resignation like this can't have been a spontaneous decision."</button>
+        <button class="choice choice-long" data-q="q11" data-blank="" data-val="B" data-ans="A" data-msg="&lt;strong&gt;A is stronger.&lt;/strong&gt; B uses no modals — it states everything as certain fact, which sounds presumptuous when you're actually speculating. Past modals signal that you're reasoning from evidence, not stating facts.">B: "She was unhappy. The promotion situation was the last straw. She decided suddenly."</button>
+      </div>
+      <div class="fb" id="fb11"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 5: SPOT THE ERROR -->
+<section class="sec">
+  <p class="slabel">Part 4 — spot the mistake</p>
+
+  <div class="qcard" id="q12">
+    <div class="qnum">Question 12 — which sentence has an error?</div>
+    <div class="qbody">
+      <div class="choices choices-col" id="c12">
+        <button class="choice choice-long" data-q="q12" data-blank="" data-val="A" data-ans="B" data-msg="&lt;strong&gt;B has the error.&lt;/strong&gt; A is correct — &lt;em&gt;must feel&lt;/em&gt; is a natural present deduction based on strong evidence.">A: "She's been conforming to corporate norms for fifteen years. She must feel exhausted by it."</button>
+        <button class="choice choice-long" data-q="q12" data-blank="" data-val="B" data-ans="B" data-msg="&lt;strong&gt;Correct — B has the error.&lt;/strong&gt; 'Must to feel' is wrong — modal verbs are NEVER followed by 'to' + infinitive. It should be 'must feel' (base form, no 'to').">B: "Companies must to create inclusive workplaces if they want to retain talent."</button>
+      </div>
+      <div class="fb" id="fb12"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q13">
+    <div class="qnum">Question 13 — which sentence has an error?</div>
+    <div class="qbody">
+      <div class="choices choices-col" id="c13">
+        <button class="choice choice-long" data-q="q13" data-blank="" data-val="A" data-ans="A" data-msg="&lt;strong&gt;Correct — A has the error.&lt;/strong&gt; 'She might has' is wrong — after modal verbs, always use the base form: 'she might &lt;strong&gt;have&lt;/strong&gt; been covering'. B is perfectly correct.">A: "She might has been covering her true identity for years without anyone noticing."</button>
+        <button class="choice choice-long" data-q="q13" data-blank="" data-val="B" data-ans="A" data-msg="&lt;strong&gt;A has the error.&lt;/strong&gt; B is correct — &lt;em&gt;should have introduced&lt;/em&gt; is a perfectly formed past modal expressing criticism of a missed opportunity.">B: "The HR team should have introduced these policies much earlier — it would have prevented a lot of the tension."</button>
+      </div>
+      <div class="fb" id="fb13"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q14">
+    <div class="qnum">Question 14 — which sentence has an error?</div>
+    <div class="qbody">
+      <div class="choices choices-col" id="c14">
+        <button class="choice choice-long" data-q="q14" data-blank="" data-val="A" data-ans="B" data-msg="&lt;strong&gt;B has the error.&lt;/strong&gt; A is correct — &lt;em&gt;can't be&lt;/em&gt; is a valid strong negative deduction.">A: "He's been at this company for twenty years and never conformed to any norm. He can't be someone who needs external validation."</button>
+        <button class="choice choice-long" data-q="q14" data-blank="" data-val="B" data-ans="B" data-msg="&lt;strong&gt;Correct — B has the error.&lt;/strong&gt; 'Mustn't have felt' sounds like a prohibition in the past ('they were not allowed to feel') rather than a deduction. For negative past deduction, use &lt;strong&gt;can't have felt&lt;/strong&gt;.">B: "The employee resigned so suddenly. They mustn't have felt valued — it's obvious from how it happened."</button>
+      </div>
+      <div class="fb" id="fb14"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 6: GAP FILL -->
+<section class="sec">
+  <p class="slabel">Part 5 — fill in the gap (type or say out loud)</p>
+
+  <div class="qcard" id="q15">
+    <div class="qnum">Question 15</div>
+    <div class="qbody">
+      <p class="qsen">She's been skipping her daily prayers at work. She <span class="blank" id="b15">_______</span> feel uncomfortable expressing her religious identity in this environment.</p>
+      <div class="choices" id="c15">
+        <button class="choice" data-q="q15" data-blank="b15" data-val="might" data-ans="might" data-msg="&lt;strong&gt;Might&lt;/strong&gt; is best — you're speculating about a possible internal feeling without certainty. &lt;em&gt;May&lt;/em&gt; also works. &lt;em&gt;Must&lt;/em&gt; would be too strong without stronger evidence.">might</button>
+        <button class="choice" data-q="q15" data-blank="b15" data-val="must" data-ans="might" data-msg="&lt;em&gt;Must&lt;/em&gt; implies near-certainty — but here we're speculating from indirect evidence. &lt;strong&gt;Might&lt;/strong&gt; or &lt;em&gt;may&lt;/em&gt; is more appropriate.">must</button>
+        <button class="choice" data-q="q15" data-blank="b15" data-val="should" data-ans="might" data-msg="&lt;em&gt;Should&lt;/em&gt; would express advice about how she ought to feel — not speculation. Use &lt;strong&gt;might&lt;/strong&gt; for uncertain possibilities.">should</button>
+      </div>
+      <div class="fb" id="fb15"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q16">
+    <div class="qnum">Question 16</div>
+    <div class="qbody">
+      <p class="qctx">Strong deduction — corporate culture</p>
+      <p class="qsen">The team has had record-low turnover for three years and consistently high satisfaction scores. They <span class="blank" id="b16">_______</span> have a strong, inclusive culture.</p>
+      <div class="choices" id="c16">
+        <button class="choice" data-q="q16" data-blank="b16" data-val="must" data-ans="must" data-msg="&lt;strong&gt;Must&lt;/strong&gt; — the evidence is strong (record-low turnover, high satisfaction), so this is a confident deduction, not just speculation. &lt;em&gt;Must&lt;/em&gt; reflects that certainty.">must</button>
+        <button class="choice" data-q="q16" data-blank="b16" data-val="might" data-ans="must" data-msg="&lt;em&gt;Might&lt;/em&gt; would understate how confident you are — there's strong evidence here. &lt;strong&gt;Must&lt;/strong&gt; is the right modal for a confident deduction based on clear evidence.">might</button>
+        <button class="choice" data-q="q16" data-blank="b16" data-val="could" data-ans="must" data-msg="&lt;em&gt;Could&lt;/em&gt; suggests one possibility among many. With this much evidence, &lt;strong&gt;must&lt;/strong&gt; is the better choice — it signals a near-certain conclusion.">could</button>
+      </div>
+      <div class="fb" id="fb16"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q17">
+    <div class="qnum">Question 17</div>
+    <div class="qbody">
+      <p class="qctx">Polite suggestion in a meeting</p>
+      <p class="qsen">We <span class="blank" id="b17">_______</span> consider organising a cultural workshop — it might help the team bridge the generational gap more effectively.</p>
+      <div class="choices" id="c17">
+        <button class="choice" data-q="q17" data-blank="b17" data-val="could" data-ans="could" data-msg="&lt;strong&gt;Could&lt;/strong&gt; is perfect for making a polite suggestion in a meeting — it presents the idea as a possibility without sounding pushy or directive. More collaborative than &lt;em&gt;should&lt;/em&gt;.">could</button>
+        <button class="choice" data-q="q17" data-blank="b17" data-val="must" data-ans="could" data-msg="&lt;em&gt;Must&lt;/em&gt; sounds like a strong obligation — too forceful for a polite suggestion in a meeting. Use &lt;strong&gt;could&lt;/strong&gt; to propose ideas collaboratively.">must</button>
+        <button class="choice" data-q="q17" data-blank="b17" data-val="might" data-ans="could" data-msg="&lt;em&gt;Might&lt;/em&gt; works here too, but &lt;strong&gt;could&lt;/strong&gt; is more clearly a suggestion. &lt;em&gt;Might&lt;/em&gt; sounds more tentative — for a polite proposal in a meeting, &lt;em&gt;could&lt;/em&gt; is the stronger choice.">might</button>
+      </div>
+      <div class="fb" id="fb17"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q18">
+    <div class="qnum">Question 18</div>
+    <div class="qbody">
+      <p class="qctx">Criticising a past failure</p>
+      <p class="qsen">The manager noticed the covering behaviours months ago but said nothing. They <span class="blank" id="b18">_______</span> addressed it sooner — the situation escalated because of the delay.</p>
+      <div class="choices" id="c18">
+        <button class="choice" data-q="q18" data-blank="b18" data-val="should have" data-ans="should have" data-msg="&lt;strong&gt;Should have + past participle&lt;/strong&gt; — this criticises a past failure to act. The right thing would have been to address it sooner, but they didn't. Classic use of &lt;em&gt;should have&lt;/em&gt;.">should have</button>
+        <button class="choice" data-q="q18" data-blank="b18" data-val="might have" data-ans="should have" data-msg="&lt;em&gt;Might have&lt;/em&gt; would mean 'maybe they addressed it' — expressing past possibility, not criticism. Use &lt;strong&gt;should have&lt;/strong&gt; when criticising a failure to do the right thing.">might have</button>
+        <button class="choice" data-q="q18" data-blank="b18" data-val="must have" data-ans="should have" data-msg="&lt;em&gt;Must have&lt;/em&gt; would mean 'I'm almost certain they addressed it' — but the sentence says they DIDN'T. Use &lt;strong&gt;should have&lt;/strong&gt; for past criticism.">must have</button>
+      </div>
+      <div class="fb" id="fb18"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q19">
+    <div class="qnum">Question 19</div>
+    <div class="qbody">
+      <p class="qctx">Discussing a policy change — advice</p>
+      <p class="qsen">The company <span class="blank" id="b19">_______</span> review its onboarding process — new employees often feel compelled to conform before they even understand the culture properly.</p>
+      <div class="choices" id="c19">
+        <button class="choice" data-q="q19" data-blank="b19" data-val="ought to" data-ans="ought to" data-msg="&lt;strong&gt;Ought to&lt;/strong&gt; is a formal alternative to &lt;em&gt;should&lt;/em&gt; — it expresses moral obligation or strong advice. Both are correct here, but &lt;em&gt;ought to&lt;/em&gt; sounds slightly more formal and authoritative, good for corporate contexts.">ought to</button>
+        <button class="choice" data-q="q19" data-blank="b19" data-val="might" data-ans="ought to" data-msg="&lt;em&gt;Might&lt;/em&gt; would suggest possibility ('maybe they will review it') — but the speaker is making a recommendation. Use &lt;strong&gt;ought to&lt;/strong&gt; or &lt;em&gt;should&lt;/em&gt; for advice.">might</button>
+        <button class="choice" data-q="q19" data-blank="b19" data-val="could" data-ans="ought to" data-msg="&lt;em&gt;Could&lt;/em&gt; makes it sound like an optional suggestion. &lt;strong&gt;Ought to&lt;/strong&gt; implies a stronger moral or practical obligation — more appropriate when making a serious recommendation.">could</button>
+      </div>
+      <div class="fb" id="fb19"></div>
+    </div>
+  </div>
+
+  <div class="qcard" id="q20">
+    <div class="qnum">Question 20</div>
+    <div class="qbody">
+      <p class="qctx">Strong negative deduction — past event</p>
+      <p class="qsen">She resigned the same week she was finally promoted. She <span class="blank" id="b20">_______</span> received the promotion in good faith — something must have happened behind the scenes.</p>
+      <div class="choices" id="c20">
+        <button class="choice" data-q="q20" data-blank="b20" data-val="can't have" data-ans="can't have" data-msg="&lt;strong&gt;Can't have + past participle&lt;/strong&gt; — strong negative past deduction. Based on the evidence (resigning the same week), you're almost certain the promotion wasn't genuine or well-intentioned. This is the negative equivalent of &lt;em&gt;must have&lt;/em&gt;.">can't have</button>
+        <button class="choice" data-q="q20" data-blank="b20" data-val="might not have" data-ans="can't have" data-msg="&lt;em&gt;Might not have&lt;/em&gt; expresses weak negative possibility — you're not sure. But the evidence here is strong (resigned immediately), so &lt;strong&gt;can't have&lt;/strong&gt; better reflects the strong deduction.">might not have</button>
+        <button class="choice" data-q="q20" data-blank="b20" data-val="shouldn't have" data-ans="can't have" data-msg="&lt;em&gt;Shouldn't have&lt;/em&gt; would be a criticism ('it was wrong for her to receive it') — but the speaker is making a deduction, not a judgement. Use &lt;strong&gt;can't have&lt;/strong&gt; for strong negative past deduction.">shouldn't have</button>
+      </div>
+      <div class="fb" id="fb20"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCORE -->
+<div class="score-card" id="score-card">
+  <p class="sc-title">Your score</p>
+  <p class="sc-big" id="sc-big">0/20</p>
+  <div class="sbar-wrap"><div class="sbar-fill" id="sc-bar"></div></div>
+  <p class="sc-msg" id="sc-msg"></p>
+  <button class="reset-btn" onclick="location.reload()">Try again</button>
+</div>
+
+<!-- SPEAKING SECTION -->
+<section class="sec" style="margin-top:3.5rem">
+  <p class="slabel">Speaking exercises</p>
+
+  <!-- TIMER -->
+  <div class="speak-card">
+    <div class="speak-hd"><span class="badge b-acc">Timer</span><div><p class="stitle">40-second speaking challenge</p><p class="smeta">Use at least two different modals in your answer</p></div></div>
+    <div class="sbody">
+      <p class="instr">Read the prompt, press Start, and speak without stopping. Use at least two different modal verbs naturally — don't plan them, let them come as you speak.</p>
+      <div class="timer-wrap">
+        <div class="tprompt" id="sp-prompt">Why might someone hide part of their identity at work? What could drive that decision — and what must it feel like over time?</div>
+        <div class="dial-wrap">
+          <svg class="tsvg" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="40"/>
+            <circle class="ring-fill" id="sp-ring" cx="50" cy="50" r="40" stroke="#1a4fa0" stroke-dasharray="251" stroke-dashoffset="0"/>
+          </svg>
+          <p class="tnum" id="sp-num">40</p>
+          <p class="tsub">seconds</p>
+        </div>
+        <div class="tbtns">
+          <button class="tbtn primary" id="sp-start" onclick="startTimer()">Start</button>
+          <button class="tbtn" id="sp-reset" onclick="resetTimer()" disabled>Reset</button>
+        </div>
+        <p class="tdone" id="sp-done">Time's up! Which modals did you use? Try again and add one more.</p>
+        <div class="pnav-row">
+          <button class="pnav active" onclick="setPrompt(0,this)">1</button>
+          <button class="pnav" onclick="setPrompt(1,this)">2</button>
+          <button class="pnav" onclick="setPrompt(2,this)">3</button>
+          <button class="pnav" onclick="setPrompt(3,this)">4</button>
+          <button class="pnav" onclick="setPrompt(4,this)">5</button>
+        </div>
+      </div>
+      <div class="tip tip-acc"><strong>Modal challenge</strong> After each round, count how many different modals you used. Target: 3+ different modals in 40 seconds. They should feel natural — not forced.</div>
+    </div>
+  </div>
+
+  <!-- OPINION GIVING -->
+  <div class="speak-card">
+    <div class="speak-hd"><span class="badge b-b">Exercise A</span><div><p class="stitle">Agree or disagree — use modals to express nuance</p><p class="smeta">Opinion giving · 5 min · avoid stating everything as fact</p></div></div>
+    <div class="sbody">
+      <p class="instr">React to each statement. Use modals to nuance your opinion — might, may, must, could, should, would. Avoid saying things flatly as certain facts.</p>
+      <ul class="plist">
+        <li>"Hiding part of your identity at work <strong>must</strong> eventually lead to burnout — there's no way around it."</li>
+        <li>"Companies <strong>should</strong> never ask employees to conform to cultural norms they don't agree with."</li>
+        <li>"If someone downplays their achievements, they <strong>might</strong> be protecting themselves — or they <strong>could</strong> simply be modest."</li>
+        <li>"An older worker hiding their age at work <strong>can't</strong> be doing it for any reason other than fear of being pushed out."</li>
+        <li>"Having one ally in a team <strong>might</strong> not be enough — companies <strong>ought to</strong> create systematic support structures."</li>
+      </ul>
+      <div class="tip tip-b"><strong>Model format</strong> "I'd push back on that slightly. They might feel pressure to conform, but it doesn't necessarily mean they must feel burned out — it could depend on the individual and the company culture."</div>
+    </div>
+  </div>
+
+  <!-- SPECULATING WITH PAST MODALS -->
+  <div class="speak-card">
+    <div class="speak-hd"><span class="badge b-t">Exercise B</span><div><p class="stitle">Speculate about these situations</p><p class="smeta">Past + present modals · 4 min · speak out loud</p></div></div>
+    <div class="sbody">
+      <p class="instr">For each situation, speculate out loud using must have, might have, can't have, should have. Say at least two sentences for each one.</p>
+      <ul class="plist">
+        <li>A long-term employee suddenly started wearing very formal clothes and speaking differently after a promotion.</li>
+        <li>A colleague from a different cultural background who used to be very open has become very quiet in meetings over the last few months.</li>
+        <li>A team that once had great dynamics has started losing members one by one over the past year.</li>
+        <li>An employee received a diversity award but immediately resigned two weeks later.</li>
+        <li>A manager who always seemed very confident in meetings has started cancelling one-on-ones without explanation.</li>
+      </ul>
+      <div class="tip tip-t"><strong>Goal</strong> "She must have felt pressure after the promotion... She might have been told — either directly or indirectly — that her previous behaviour wasn't professional enough. The company should have supported her through that transition."</div>
+    </div>
+  </div>
+
+  <!-- DIALOGUE ROLEPLAY -->
+  <div class="speak-card">
+    <div class="speak-hd"><span class="badge b-p">Exercise C</span><div><p class="stitle">Continue the dialogue — both sides</p><p class="smeta">Roleplay · modals for deduction + advice · 5 min</p></div></div>
+    <div class="sbody">
+      <p class="instr">Read the opening of each dialogue, then continue for 3–4 more turns each. Use modal verbs naturally throughout — for speculation, advice, deduction, and hypotheticals.</p>
+
+      <div class="dialogue">
+        <div class="dl-line"><span class="dl-sp sp-a">Colleague A</span><span class="dl-t">"Have you noticed that our new Indian colleague barely speaks in meetings? She's brilliant in smaller groups but almost invisible in the big calls."</span></div>
+        <div class="dl-line"><span class="dl-sp sp-b">You</span><span class="dl-t"><em>Speculate about why. Use might/could/must. Then suggest what the team or manager could/should do.</em></span></div>
+      </div>
+
+      <div class="dialogue">
+        <div class="dl-line"><span class="dl-sp sp-a">Manager</span><span class="dl-t">"I'm thinking of organising a team event to help people open up a bit. Do you think it would make a difference?"</span></div>
+        <div class="dl-line"><span class="dl-sp sp-b">You</span><span class="dl-t"><em>Give advice using should/ought to/could. Speculate about possible outcomes with might/would. Continue the conversation.</em></span></div>
+      </div>
+
+      <div class="tip tip-p"><strong>Modal awareness check</strong> After finishing, ask yourself: did you use modals for deduction (must/can't), possibility (might/may/could), advice (should/ought to), and hypotheticals (would)? Aim for at least one of each type in a 5-minute conversation.</div>
+    </div>
+  </div>
+
+  <!-- COMPLETE & SPEAK -->
+  <div class="speak-card">
+    <div class="speak-hd"><span class="badge b-g">Exercise D</span><div><p class="stitle">Complete and speak — your real experience</p><p class="smeta">Production · personalisation · 4 min</p></div></div>
+    <div class="sbody">
+      <p class="instr">Complete each sentence your way, drawing on your real work experience. Say each one out loud and add a second sentence to develop the idea.</p>
+      <ul class="plist">
+        <li>In marketing teams, people <strong>might</strong> feel pressure to ... because ...</li>
+        <li>A colleague who always downplays their work <strong>must</strong> ...</li>
+        <li>Companies working with global teams <strong>should</strong> ... — otherwise ...</li>
+        <li>If I had to disguise part of my identity at work, I <strong>would</strong> ...</li>
+        <li>When working with HQ teams, people <strong>can't</strong> always ...</li>
+        <li>A global team that never bridges the cultural gap <strong>might have</strong> ...</li>
+      </ul>
+      <div class="tip tip-g"><strong>After finishing</strong> Read all 6 sentences in a row without stopping. Then try to say 2–3 of them from memory — this is how modals become automatic rather than conscious grammar choices.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHRASE BANK -->
+<section class="sec">
+  <p class="slabel">Phrase bank — modals in corporate speaking</p>
+  <div class="phrase-grid">
+    <div class="phrase"><p class="phrase-modal pm-acc">might / may</p><p class="phrase-text">"This might be affecting team dynamics..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-acc">might / may</p><p class="phrase-text">"There may be reasons we're not aware of..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-b">must</p><p class="phrase-text">"It must be exhausting to maintain that..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-b">can't</p><p class="phrase-text">"She can't enjoy hiding who she really is..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-t">should / ought to</p><p class="phrase-text">"We should create space for authenticity..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-t">should / ought to</p><p class="phrase-text">"Leaders ought to challenge the status quo..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-p">could</p><p class="phrase-text">"This could lead to higher turnover rates..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-p">could</p><p class="phrase-text">"We could consider a cultural workshop..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-g">would</p><p class="phrase-text">"I would feel drained if I had to conform..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-b">must have</p><p class="phrase-text">"She must have felt invisible for a long time..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-acc">might have</p><p class="phrase-text">"They might have misread the situation..."</p></div>
+    <div class="phrase"><p class="phrase-modal pm-t">should have</p><p class="phrase-text">"The company should have acted sooner..."</p></div>
+  </div>
+</section>
+
+</div><!-- end main -->
+
+<footer class="footer">
+  <span>Based on ESL Brains — Work Relationships: Bridges and Boundaries</span>
+  <span>B2 / C1 · Modal Verbs · Speaking & Grammar</span>
+</footer>
+
+<script>
+const TOTAL = 20;
+let answered = 0, correct = 0;
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.choice').forEach(function(btn) {
+    btn.addEventListener('click', function() { handleChoice(btn); });
+  });
+});
+
+function handleChoice(btn) {
+  const qid = btn.dataset.q;
+  const blankId = btn.dataset.blank;
+  const chosen = btn.dataset.val;
+  const answer = btn.dataset.ans;
+  const msg = btn.dataset.msg;
+  const card = document.getElementById(qid);
+  if (card.dataset.done) return;
+  card.dataset.done = 'true';
+  const allBtns = card.querySelectorAll('.choice');
+  allBtns.forEach(function(b) { b.setAttribute('disabled', true); });
+  const qnum = qid.replace('q','');
+  const fb = document.getElementById('fb' + qnum);
+  const ok = chosen === answer;
+  if (blankId) {
+    const blank = document.getElementById(blankId);
+    if (blank) { blank.textContent = answer; blank.className = 'blank ' + (ok ? 'ok' : 'err'); }
+  }
+  card.className = 'qcard ' + (ok ? 'ok' : 'err');
+  if (ok) {
+    btn.classList.add('sel-ok');
+    fb.className = 'fb show fb-ok';
+    fb.innerHTML = '<strong>Correct!</strong> ' + msg;
+    correct++;
+  } else {
+    btn.classList.add('sel-err');
+    allBtns.forEach(function(b) { if (b.dataset.val === answer) b.classList.add('reveal-ok'); });
+    fb.className = 'fb show fb-err';
+    fb.innerHTML = '<strong>Not quite.</strong> ' + msg;
+  }
+  answered++;
+  document.getElementById('prog-fill').style.width = Math.round(answered / TOTAL * 100) + '%';
+  document.getElementById('prog-label').textContent = answered + ' of ' + TOTAL + ' answered';
+  if (answered >= TOTAL) showScore();
+}
+
+function showScore() {
+  const card = document.getElementById('score-card');
+  card.className = 'score-card show';
+  const pct = Math.round(correct / TOTAL * 100);
+  document.getElementById('sc-big').textContent = correct + ' / ' + TOTAL;
+  setTimeout(function() { document.getElementById('sc-bar').style.width = pct + '%'; }, 150);
+  const msgs = [
+    [18, 'Outstanding! Modal verbs are clearly becoming second nature.'],
+    [14, 'Great work — review the past modals and deduction uses.'],
+    [10, 'Good effort! Focus on must/can\'t for deduction and past modals.'],
+    [0,  'Keep going — these will click with more practice. Try again!']
+  ];
+  const msg = msgs.find(function(m) { return correct >= m[0]; });
+  document.getElementById('sc-msg').textContent = msg ? msg[1] : msgs[3][1];
+  card.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+const CIRC = 2 * Math.PI * 40;
+const SECS = 40;
+let rem = SECS, running = false, iv = null;
+
+const prompts = [
+  "Why might someone hide part of their identity at work? What could drive that decision — and what must it feel like over time?",
+  "A colleague has been covering their true identity for years. Speculate about what must have motivated them, what might have happened if they'd been open earlier, and what should change in the company.",
+  "Think about a team dynamic you've experienced at work. What might have caused either strong connections or tension? What should leaders have done differently?",
+  "If you had to conform to corporate norms that didn't represent your real self, how would you feel? What could you do about it? What should companies do to prevent this situation?",
+  "Discuss the concept of 'bringing your whole self to work'. What might be the benefits — and what could be the risks? Should all companies encourage this?"
+];
+
+function setPrompt(idx, btn) {
+  resetTimer();
+  document.getElementById('sp-prompt').textContent = prompts[idx];
+  document.querySelectorAll('.pnav').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+}
+
+function startTimer() {
+  if (running) return;
+  running = true;
+  document.getElementById('sp-start').setAttribute('disabled', true);
+  document.getElementById('sp-reset').removeAttribute('disabled');
+  document.getElementById('sp-done').classList.remove('show');
+  iv = setInterval(function() {
+    rem--;
+    updateDial();
+    if (rem <= 0) {
+      clearInterval(iv);
+      running = false;
+      document.getElementById('sp-start').removeAttribute('disabled');
+      document.getElementById('sp-done').classList.add('show');
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(iv);
+  running = false; rem = SECS;
+  updateDial();
+  document.getElementById('sp-start').removeAttribute('disabled');
+  document.getElementById('sp-reset').setAttribute('disabled', true);
+  document.getElementById('sp-done').classList.remove('show');
+}
+
+function updateDial() {
+  document.getElementById('sp-num').textContent = rem;
+  document.getElementById('sp-num').className = 'tnum' + (rem <= 10 ? ' urgent' : '');
+  var ring = document.getElementById('sp-ring');
+  ring.style.strokeDashoffset = CIRC * (1 - rem / SECS);
+  ring.style.stroke = rem <= 10 ? '#c8501a' : '#1a4fa0';
+}
+updateDial();
+</script>
+</body>
+</html>
